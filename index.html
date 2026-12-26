@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InflowRich | Talent Management — Telugu & Kannada Creators</title>
+  <meta name="description" content="InflowRich connects top Telugu & Kannada content creators with leading Pan-India brands. Managed by VK Tech Media Digital Marketing." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .glass {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 45%, #F97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 100%);
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(76, 29, 149, 0.5); }
+    .btn-orange {
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      transition: all 0.25s ease;
+    }
+    .btn-orange:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(249, 115, 22, 0.5); }
+    .card-hover { transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -15px rgba(76, 29, 149, 0.18); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-purple-950 text-white text-[11px] sm:text-xs py-2 px-4 text-center font-medium">
+    <span>Pan-India Creator Agency for Telugu & Kannada Talent</span>
+    <span class="mx-2 text-orange-400">•</span>
+    <a href="mailto:team@inflowrich.in" class="text-orange-300 hover:underline font-semibold">team@inflowrich.in</a>
+    <span class="hidden sm:inline mx-2 text-purple-400">|</span>
+    <a href="tel:+919705630282" class="hidden sm:inline text-purple-100 hover:underline">+91 9705630282</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5">
+        <img id="header-logo-img" src="" alt="InflowRich Logo" class="hidden h-9 sm:h-11 w-auto object-contain rounded-lg" />
+        <div id="header-logo-fallback" class="flex flex-col leading-none">
+          <span class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <span class="text-purple-900">Inflow</span><span class="text-orange-500">Rich</span>
+          </span>
+          <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.22em] text-slate-500 uppercase mt-0.5">Talent Management</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
+        <a href="#brands" class="hover:text-purple-800 transition">Brands</a>
+        <a href="#creators" class="hover:text-purple-800 transition">Creators</a>
+        <a href="#team" class="hover:text-purple-800 transition">About Team</a>
+        <a href="#why-us" class="hover:text-purple-800 transition">Why We Do</a>
+        <a href="#contact" class="hover:text-purple-800 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="mailto:team@inflowrich.in?subject=Brand%20Collaboration%20Inquiry%20-%20InflowRich"
+           class="hidden sm:inline-flex items-center text-sm font-bold text-purple-900 hover:text-orange-600 transition px-3 py-2">
+          For Brands
+        </a>
+        <a href="#register" class="btn-orange text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-full shadow-md">
+          Join Now →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative pt-20 pb-20 sm:pt-28 sm:pb-28 overflow-hidden bg-gradient-to-b from-purple-50/70 via-white to-slate-50">
+    <div class="absolute top-10 -left-24 w-72 h-72 bg-purple-300/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 -right-24 w-80 h-80 bg-orange-300/30 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-purple-200/80 shadow-sm text-xs sm:text-sm font-semibold text-purple-900 mb-6">
+        <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+        Pan-India Brand Campaigns • Telugu & Kannada Creators
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-6">
+        Where Top Creators Meet <br class="hidden sm:block" />
+        <span class="gradient-text">High-Paying Brand Deals</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-9 leading-relaxed">
+        We handle brand outreach, rate negotiation, transparent contracts, and follow-ups — so creators focus on content while brands get measurable ROI.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#register" class="btn-primary w-full sm:w-auto text-white font-bold px-8 py-4 rounded-2xl shadow-lg text-sm sm:text-base">
+          Register as a Creator
+        </a>
+        <a href="#creators" class="w-full sm:w-auto bg-white border-2 border-purple-200 hover:border-orange-400 text-purple-900 font-bold px-8 py-4 rounded-2xl transition text-sm sm:text-base">
+          Explore Our Talent
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-14 pt-10 border-t border-slate-200/80 max-w-4xl mx-auto">
+        <div class="p-4 rounded-2xl bg-white/90 shadow-sm border border-slate-100">
+          <div class="text-2xl sm:text-3xl font-extrabold text-purple-900">50+</div>
+          <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Active Creators</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/90 shadow-sm border border-slate-100">
+          <div class="text-2xl sm:text-3xl font-extrabold text-orange-500">25+</div>
+          <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Brand Partners</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/90 shadow-sm border border-slate-100">
+          <div class="text-2xl sm:text-3xl font-extrabold text-purple-900">10M+</div>
+          <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Monthly Reach</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/90 shadow-sm border border-slate-100">
+          <div class="text-2xl sm:text-3xl font-extrabold text-orange-500">100%</div>
+          <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Deal Transparency</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Marquee -->
+  <section id="brands" class="py-12 bg-white border-y border-slate-200/70 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 mb-6 text-center">
+      <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-slate-400">
+        Brands Our Community Has Worked With
+      </p>
+    </div>
+    <div id="brands-marquee" class="animate-marquee flex items-center gap-10 sm:gap-14 px-4"></div>
+  </section>
+
+  <!-- Creators Portfolio -->
+  <section id="creators" class="py-20 sm:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-orange-500">Talent Roster</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Our Featured Creators</h2>
+          <p class="text-slate-600 mt-2 max-w-xl text-sm sm:text-base">
+            Click Instagram, YouTube, or Facebook to view each creator's page, or send a direct brand inquiry.
+          </p>
+        </div>
+        <div class="inline-flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm self-start">
+          <button onclick="filterCreators('All')" data-filter="All" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-900 text-white transition">All</button>
+          <button onclick="filterCreators('Telugu')" data-filter="Telugu" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-purple-900 transition">Telugu</button>
+          <button onclick="filterCreators('Kannada')" data-filter="Kannada" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-purple-900 transition">Kannada</button>
+        </div>
+      </div>
+      <div id="creators-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+  </section>
+
+  <!-- About the Team -->
+  <section id="team" class="py-20 sm:py-24 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-purple-700">Leadership & Operations</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">About the Team</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">Founder, Admin, and Team Members running InflowRich daily operations.</p>
+      </div>
+      <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+  </section>
+
+  <!-- Why We Do -->
+  <section id="why-us" class="py-20 bg-purple-950 text-white relative overflow-hidden">
+    <div class="absolute -top-20 right-0 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-orange-400">Why We Do</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Built for Serious Creators & Brands</h2>
+        <p class="text-purple-200 mt-3 text-sm sm:text-base">Regional talent deserves national-grade representation, fair payouts, and zero inbox chaos.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="reveal p-7 rounded-3xl bg-white/5 border border-white/10">
+          <div class="text-2xl mb-4">📧</div>
+          <h3 class="text-lg font-bold mb-2">Custom @inflowrich.in Routing</h3>
+          <p class="text-sm text-purple-200 leading-relaxed">Dual-forwarded brand inquiries so neither you nor our team misses a high-value collaboration.</p>
+        </div>
+        <div class="reveal p-7 rounded-3xl bg-white/5 border border-white/10">
+          <div class="text-2xl mb-4">🤝</div>
+          <h3 class="text-lg font-bold mb-2">Rate Negotiation & Contracts</h3>
+          <p class="text-sm text-purple-200 leading-relaxed">We negotiate deliverables, usage rights, and timelines cleanly before work begins.</p>
+        </div>
+        <div class="reveal p-7 rounded-3xl bg-white/5 border border-white/10">
+          <div class="text-2xl mb-4">⚡</div>
+          <h3 class="text-lg font-bold mb-2">GST-Compliant Billing</h3>
+          <p class="text-sm text-purple-200 leading-relaxed">Structured invoicing and transparent settlement under VK Tech Media Digital Marketing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Creator Registration -->
+  <section id="register" class="py-20 sm:py-24 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-purple-50 via-white to-orange-50 rounded-3xl p-6 sm:p-10 lg:p-12 border border-purple-100 shadow-xl reveal">
+        <div class="text-center mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-extrabold uppercase tracking-wider mb-3">Creator Onboarding</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Collaborate With InflowRich</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-xl mx-auto">
+            Register once. Add your Instagram, YouTube, and Facebook page links so brands can verify your reach directly.
+          </p>
+        </div>
+
+        <form id="creator-reg-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Full Name *</label>
+              <input type="text" id="reg-name" required placeholder="e.g. Aagu Mawa" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Primary Handle *</label>
+              <input type="text" id="reg-handle" required placeholder="e.g. @aagu_mawaa" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Personal Gmail *</label>
+              <input type="email" id="reg-email" required placeholder="creator@gmail.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">WhatsApp Number *</label>
+              <input type="tel" id="reg-phone" required placeholder="+91 98XXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Language *</label>
+              <select id="reg-lang" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="Telugu">Telugu</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Both">Both</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Category *</label>
+              <input type="text" id="reg-category" required placeholder="Comedy, Tech, Lifestyle" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Followers / Subs *</label>
+              <input type="text" id="reg-followers" required placeholder="e.g. 500K+" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <input type="url" id="reg-ig" placeholder="Instagram Page URL" class="px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
+            <input type="url" id="reg-yt" placeholder="YouTube Channel URL" class="px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
+            <input type="url" id="reg-fb" placeholder="Facebook Page URL" class="px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
+          </div>
+
+          <input type="url" id="reg-photo" placeholder="Profile Photo URL (Optional, https://...)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
+
+          <button type="submit" class="btn-orange w-full text-white font-bold py-4 rounded-2xl text-sm sm:text-base shadow-lg">
+            Submit Creator Application →
+          </button>
+          <p id="reg-success" class="hidden text-center text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-3 px-4">
+            ✅ Application submitted! Our team will review and activate your profile.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Office -->
+  <section id="contact" class="py-16 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+      <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+        <div class="text-2xl mb-3">📍</div>
+        <h3 class="font-extrabold text-slate-900 mb-1.5">Office Address</h3>
+        <p id="display-address" class="text-sm text-slate-600 leading-relaxed"></p>
+      </div>
+      <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+        <div class="text-2xl mb-3">📞</div>
+        <h3 class="font-extrabold text-slate-900 mb-1.5">Phone & Email</h3>
+        <p class="text-sm text-slate-600">Phone: <a id="display-phone-link" class="font-bold text-purple-900 hover:underline"><span id="display-phone"></span></a></p>
+        <p class="text-sm text-slate-600 mt-1">Email: <a id="display-email-link" class="font-bold text-orange-600 hover:underline"><span id="display-email"></span></a></p>
+      </div>
+      <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+        <div class="text-2xl mb-3">🌐</div>
+        <h3 class="font-extrabold text-slate-900 mb-2">Connect With Us</h3>
+        <div id="display-socials" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-Column Professional Footer -->
+  <footer class="bg-slate-950 text-slate-400 pt-16 pb-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
+        <div>
+          <div class="text-2xl font-extrabold tracking-tight">
+            <span class="text-purple-400">Inflow</span><span class="text-orange-500">Rich</span>
+          </div>
+          <p class="text-[10px] font-bold tracking-[0.22em] text-slate-500 uppercase mt-1">Talent Management</p>
+          <p class="text-xs text-slate-400 mt-4 leading-relaxed">
+            Connecting Telugu & Kannada creators with trusted Pan-India brands. A unit of VK Tech Media Digital Marketing.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Menu</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-orange-400 transition">Home</a></li>
+            <li><a href="#brands" class="hover:text-orange-400 transition">Brands We Worked With</a></li>
+            <li><a href="#creators" class="hover:text-orange-400 transition">Featured Creators</a></li>
+            <li><a href="#team" class="hover:text-orange-400 transition">About the Team</a></li>
+            <li><a href="#register" class="hover:text-orange-400 transition">Creator Registration</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Why We Do</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li>Custom @inflowrich.in Business Mail</li>
+            <li>Fair Rate & Contract Negotiation</li>
+            <li>Zero Missed Brand Inquiries</li>
+            <li>GST-Compliant Settlements</li>
+            <li>Pan-India Campaign Execution</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Office & Desk</h4>
+          <p id="footer-address" class="text-xs text-slate-400 leading-relaxed"></p>
+          <p class="text-xs text-slate-300 mt-3">Tel: <span id="footer-phone"></span></p>
+          <p class="text-xs text-orange-400 mt-1">Mail: team@inflowrich.in</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p class="select-none">
+          <span id="secret-admin-trigger" class="cursor-default">©</span> 2026 InflowRich • All rights reserved.
+        </p>
+        <p>Telugu & Kannada Creator Network • Powered by Vercel & Cloudflare</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-7 w-full max-w-sm shadow-2xl">
+      <h3 class="text-xl font-extrabold text-purple-950">Admin Access</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-5">Enter your passcode to open InflowRich Admin.</p>
+      <input type="password" id="admin-pass-input" placeholder="Passcode" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm mb-4" />
+      <div class="flex gap-3">
+        <button onclick="closeAdminLogin()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Cancel</button>
+        <button onclick="verifyAdminLogin()" class="flex-1 py-2.5 rounded-xl btn-primary text-white font-bold text-sm">Login</button>
+      </div>
+      <p id="admin-login-err" class="hidden text-xs text-red-600 font-semibold mt-3 text-center">Invalid passcode.</p>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="admin-panel" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-6">
+      <div class="bg-purple-950 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold">InflowRich Admin Control</h3>
+          <p id="sync-status" class="text-xs text-purple-300">Storage: localStorage (Firebase ready)</p>
+        </div>
+        <button onclick="closeAdminPanel()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Close ✕</button>
+      </div>
+
+      <div class="p-6 space-y-8">
+        <!-- Logo URL -->
+        <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100">
+          <h4 class="font-bold text-sm text-purple-950 mb-2">1. Website Logo URL</h4>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input type="url" id="admin-logo-url" placeholder="Paste hosted InflowRich logo .png URL" class="flex-1 px-3.5 py-2.5 rounded-xl border text-sm bg-white" />
+            <button onclick="saveLogoUrl()" class="btn-primary text-white font-bold text-xs px-5 py-2.5 rounded-xl">Save Logo</button>
+          </div>
+        </div>
+
+        <!-- Address & Socials -->
+        <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-100">
+          <h4 class="font-bold text-sm text-slate-900 mb-3">2. Address, Phone & Social Links</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+            <textarea id="admin-address" rows="2" class="sm:col-span-2 px-3.5 py-2 rounded-xl border text-sm bg-white"></textarea>
+            <input type="text" id="admin-phone" class="px-3.5 py-2 rounded-xl border text-sm bg-white" />
+            <input type="email" id="admin-email" class="px-3.5 py-2 rounded-xl border text-sm bg-white" />
+            <input type="url" id="admin-ig" placeholder="Instagram URL" class="px-3.5 py-2 rounded-xl border text-sm bg-white" />
+            <input type="url" id="admin-yt" placeholder="YouTube URL" class="px-3.5 py-2 rounded-xl border text-sm bg-white" />
+            <input type="url" id="admin-li" placeholder="LinkedIn URL" class="px-3.5 py-2 rounded-xl border text-sm bg-white" />
+            <input type="url" id="admin-wa" placeholder="WhatsApp URL" class="px-3.5 py-2 rounded-xl border text-sm bg-white" />
+          </div>
+          <button onclick="saveContactAndSocials()" class="btn-orange text-white font-bold text-xs px-5 py-2.5 rounded-xl">Save Contact & Socials</button>
+        </div>
+
+        <!-- Team -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <h4 class="font-bold text-sm text-slate-900 mb-3">3. Team (Founder / Admin / Members)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="new-t-name" placeholder="Full Name" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <select id="new-t-role" class="px-3 py-2 rounded-xl border text-sm bg-white">
+              <option value="Founder & CEO">Founder & CEO</option>
+              <option value="Admin & Operations">Admin & Operations</option>
+              <option value="Talent Manager">Talent Manager</option>
+              <option value="Team Member">Team Member</option>
+            </select>
+            <input type="text" id="new-t-contact" placeholder="Email or Phone" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <input type="text" id="new-t-bio" placeholder="Short Bio" class="sm:col-span-2 px-3 py-2 rounded-xl border text-sm bg-white" />
+            <input type="url" id="new-t-img" placeholder="Photo URL (optional)" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <button onclick="addTeamMember()" class="sm:col-span-3 btn-primary text-white font-bold text-xs py-2.5 rounded-xl">+ Add Team Member</button>
+          </div>
+          <div id="admin-team-list" class="mt-4 space-y-2"></div>
+        </div>
+
+        <!-- Pending Registrations -->
+        <div>
+          <h4 class="font-bold text-sm text-slate-900 mb-3">4. Pending Creator Registrations (<span id="pending-count">0</span>)</h4>
+          <div id="pending-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Creators + IG/YT/FB Links -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <h4 class="font-bold text-sm text-slate-900 mb-3">5. Featured Creators (With IG / YT / FB Links)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="new-c-name" placeholder="Name" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <input type="text" id="new-c-handle" placeholder="@handle" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <select id="new-c-lang" class="px-3 py-2 rounded-xl border text-sm bg-white">
+              <option value="Telugu">Telugu</option>
+              <option value="Kannada">Kannada</option>
+            </select>
+            <input type="text" id="new-c-cat" placeholder="Category" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <input type="text" id="new-c-fol" placeholder="Followers (500K+)" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <input type="email" id="new-c-mail" placeholder="name@inflowrich.in" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <input type="url" id="new-c-ig" placeholder="Instagram URL" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <input type="url" id="new-c-yt" placeholder="YouTube URL" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <input type="url" id="new-c-fb" placeholder="Facebook URL" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <input type="url" id="new-c-img" placeholder="Photo URL (optional)" class="sm:col-span-2 px-3 py-2 rounded-xl border text-sm bg-white" />
+            <button onclick="addCreator()" class="btn-orange text-white font-bold text-xs py-2.5 rounded-xl">+ Add Creator</button>
+          </div>
+          <div id="admin-creators-list" class="mt-4 space-y-2"></div>
+        </div>
+
+        <!-- Brands -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <h4 class="font-bold text-sm text-slate-900 mb-3">6. Partner Brands</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="new-b-name" placeholder="Brand Name" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <input type="url" id="new-b-logo" placeholder="Logo URL (optional)" class="px-3 py-2 rounded-xl border text-sm bg-white" />
+            <button onclick="addBrand()" class="btn-primary text-white font-bold text-xs py-2.5 rounded-xl">+ Add Brand</button>
+          </div>
+          <div id="admin-brands-list" class="mt-4 flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Firebase Firestore Hook (Paste your Firebase config to enable cloud backup) -->
+  <script type="module">
+    // Uncomment & paste your Firebase config after creating a Web App in Firebase Console:
+    // import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    // import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    // const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };
+    // const app = initializeApp(firebaseConfig);
+    // const db = getFirestore(app);
+    // window.IR_CLOUD_SYNC = async (payload) => { await setDoc(doc(db, "inflowrich", "state"), payload, { merge: true }); };
+  </script>
+
+  <script>
+    const DEFAULT_CONTACT = {
+      address: "Ground Floor, 10-96, Old Peta, Pattikonda, Kurnool District, Andhra Pradesh – 518380",
+      phone: "9705630282",
+      email: "team@inflowrich.in",
+      instagram: "https://instagram.com/",
+      youtube: "https://youtube.com/",
+      linkedin: "https://linkedin.com/",
+      whatsapp: "https://wa.me/919705630282"
+    };
+
+    const DEFAULT_TEAM = [
+      { id: 1, name: "Kuruva Vinod Kumar", role: "Founder & CEO", bio: "Founder of VK Tech Media Digital Marketing & InflowRich. Leading creator partnerships and brand campaigns.", contact: "team@inflowrich.in", photoUrl: "" },
+      { id: 2, name: "InflowRich Admin Desk", role: "Admin & Operations", bio: "Managing creator onboarding, custom @inflowrich.in routing, contracts, and billing.", contact: "9705630282", photoUrl: "" }
+    ];
+
+    const DEFAULT_CREATORS = [
+      { id: 1, name: "Aagu Mawa", handle: "@aagu_mawaa", language: "Telugu", category: "Comedy & Entertainment", followers: "500K+", email: "aagumawa@inflowrich.in", instagram: "", youtube: "", facebook: "", photoUrl: "" },
+      { id: 2, name: "K. Kalyan", handle: "@always__kalyan", language: "Kannada", category: "Lifestyle & Finance", followers: "120K+", email: "team@inflowrich.in", instagram: "", youtube: "", facebook: "", photoUrl: "" },
+      { id: 3, name: "Shaik Subahan", handle: "@shaiksubahan_", language: "Telugu", category: "Vlogs & Reels", followers: "200K+", email: "team@inflowrich.in", instagram: "", youtube: "", facebook: "", photoUrl: "" }
+    ];
+
+    const DEFAULT_BRANDS = [
+      { id: 1, name: "Angel One", logoUrl: "" },
+      { id: 2, name: "Upstox", logoUrl: "" },
+      { id: 3, name: "Bajaj Finserv EMI", logoUrl: "" },
+      { id: 4, name: "Airtel Payments Bank", logoUrl: "" },
+      { id: 5, name: "Kalyan Matrimony", logoUrl: "" },
+      { id: 6, name: "Oolka", logoUrl: "" },
+      { id: 7, name: "Cadbury Brownie", logoUrl: "" }
+    ];
+
+    let state = {
+      logoUrl: localStorage.getItem("ir_logo_url") || "",
+      contact: JSON.parse(localStorage.getItem("ir_contact")) || DEFAULT_CONTACT,
+      team: JSON.parse(localStorage.getItem("ir_team")) || DEFAULT_TEAM,
+      creators: JSON.parse(localStorage.getItem("ir_creators")) || DEFAULT_CREATORS,
+      brands: JSON.parse(localStorage.getItem("ir_brands")) || DEFAULT_BRANDS,
+      pending: JSON.parse(localStorage.getItem("ir_pending")) || [],
+      filter: "All"
+    };
+
+    function saveState() {
+      localStorage.setItem("ir_logo_url", state.logoUrl);
+      localStorage.setItem("ir_contact", JSON.stringify(state.contact));
+      localStorage.setItem("ir_team", JSON.stringify(state.team));
+      localStorage.setItem("ir_creators", JSON.stringify(state.creators));
+      localStorage.setItem("ir_brands", JSON.stringify(state.brands));
+      localStorage.setItem("ir_pending", JSON.stringify(state.pending));
+      if (typeof window.IR_CLOUD_SYNC === "function") {
+        window.IR_CLOUD_SYNC({
+          logoUrl: state.logoUrl,
+          contact: state.contact,
+          team: state.team,
+          creators: state.creators,
+          brands: state.brands,
+          pending: state.pending
+        }).catch(() => {});
+      }
+    }
+
+    function applyLogo() {
+      const img = document.getElementById("header-logo-img");
+      const fallback = document.getElementById("header-logo-fallback");
+      if (state.logoUrl) {
+        img.src = state.logoUrl; img.classList.remove("hidden"); fallback.classList.add("hidden");
+      } else {
+        img.classList.add("hidden"); fallback.classList.remove("hidden");
+      }
+      document.getElementById("admin-logo-url").value = state.logoUrl;
+    }
+
+    function renderContact() {
+      const c = state.contact;
+      document.getElementById("display-address").textContent = c.address;
+      document.getElementById("footer-address").textContent = c.address;
+      document.getElementById("display-phone").textContent = c.phone;
+      document.getElementById("footer-phone").textContent = c.phone;
+      document.getElementById("display-phone-link").href = `tel:+91${c.phone.replace(/\D/g, "")}`;
+      document.getElementById("display-email").textContent = c.email;
+      document.getElementById("display-email-link").href = `mailto:${c.email}`;
+
+      const links = [
+        { label: "Instagram", url: c.instagram, cls: "bg-pink-50 text-pink-700 border-pink-200" },
+        { label: "YouTube", url: c.youtube, cls: "bg-red-50 text-red-700 border-red-200" },
+        { label: "LinkedIn", url: c.linkedin, cls: "bg-blue-50 text-blue-700 border-blue-200" },
+        { label: "WhatsApp", url: c.whatsapp, cls: "bg-emerald-50 text-emerald-700 border-emerald-200" }
+      ].filter(x => x.url);
+
+      document.getElementById("display-socials").innerHTML = links.map(l =>
+        `<a href="${l.url}" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full border text-xs font-bold ${l.cls}">${l.label} ↗</a>`
+      ).join("");
+    }
+
+    function renderTeam() {
+      document.getElementById("team-grid").innerHTML = state.team.map(m => {
+        const initials = m.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+        const isFounder = m.role.toLowerCase().includes("founder");
+        const isAdmin = m.role.toLowerCase().includes("admin");
+        const badgeCls = isFounder ? "bg-purple-100 text-purple-800" : isAdmin ? "bg-orange-100 text-orange-800" : "bg-slate-100 text-slate-700";
+        const avatar = m.photoUrl
+          ? `<img src="${m.photoUrl}" alt="${m.name}" class="w-16 h-16 rounded-2xl object-cover border-2 border-purple-100" />`
+          : `<div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${isAdmin ? 'from-orange-500 to-purple-700' : 'from-purple-800 to-purple-500'} text-white font-extrabold text-xl flex items-center justify-center">${initials}</div>`;
+        return `
+          <div class="card-hover bg-slate-50 rounded-3xl p-6 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-4">
+                ${avatar}
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">${m.name}</h3>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${m.role}</span>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 mt-4 leading-relaxed">${m.bio}</p>
+            </div>
+            ${m.contact ? `<div class="mt-5 pt-4 border-t border-slate-200/70 text-xs font-semibold text-purple-900">${m.contact}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBrands() {
+      const items = [...state.brands, ...state.brands];
+      document.getElementById("brands-marquee").innerHTML = items.map(b => b.logoUrl
+        ? `<img src="${b.logoUrl}" alt="${b.name}" class="h-9 sm:h-11 w-auto object-contain opacity-80 hover:opacity-100 transition" />`
+        : `<span class="px-5 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm sm:text-base font-extrabold text-slate-700 whitespace-nowrap">${b.name}</span>`
+      ).join("");
+    }
+
+    function socialBtn(label, url, activeCls) {
+      return url
+        ? `<a href="${url}" target="_blank" rel="noopener" class="flex-1 text-center py-2 rounded-xl text-[11px] font-bold border transition ${activeCls}">${label} ↗</a>`
+        : `<span class="flex-1 text-center py-2 rounded-xl text-[11px] font-bold border border-slate-100 bg-slate-50 text-slate-400 cursor-not-allowed">${label}</span>`;
+    }
+
+    function renderCreators() {
+      const list = state.filter === "All" ? state.creators : state.creators.filter(c => c.language === state.filter);
+      document.getElementById("creators-grid").innerHTML = list.length ? list.map(c => {
+        const initials = c.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+        const avatar = c.photoUrl
+          ? `<img src="${c.photoUrl}" alt="${c.name}" class="w-16 h-16 rounded-2xl object-cover border-2 border-purple-100" />`
+          : `<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-700 to-orange-500 text-white font-extrabold text-xl flex items-center justify-center">${initials}</div>`;
+        return `
+          <div class="card-hover bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-4">
+                ${avatar}
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">${c.name}</h3>
+                  <p class="text-xs font-semibold text-purple-700">${c.handle}</p>
+                  <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${c.language === 'Telugu' ? 'bg-purple-100 text-purple-800' : 'bg-orange-100 text-orange-800'}">${c.language}</span>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                <span>${c.category}</span>
+                <span class="font-extrabold text-slate-900 bg-slate-100 px-2.5 py-1 rounded-lg">${c.followers}</span>
+              </div>
+              <div class="mt-4 flex items-center gap-2">
+                ${socialBtn("Instagram", c.instagram, "bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-600 hover:text-white")}
+                ${socialBtn("YouTube", c.youtube, "bg-red-50 text-red-700 border-red-200 hover:bg-red-600 hover:text-white")}
+                ${socialBtn("Facebook", c.facebook, "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-600 hover:text-white")}
+              </div>
+            </div>
+            <a href="mailto:${c.email}?subject=Brand%20Collaboration%20with%20${encodeURIComponent(c.name)}"
+               class="mt-4 block text-center py-3 rounded-xl bg-purple-50 hover:bg-purple-900 text-purple-900 hover:text-white font-bold text-xs transition">
+              Send Brand Inquiry →
+            </a>
+          </div>
+        `;
+      }).join("") : `<div class="col-span-full text-center py-12 text-slate-500">No creators in this category yet.</div>`;
+    }
+
+    function filterCreators(lang) {
+      state.filter = lang;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.className = btn.dataset.filter === lang
+          ? "filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-900 text-white transition"
+          : "filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-purple-900 transition";
+      });
+      renderCreators();
+    }
+
+    document.getElementById("creator-reg-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      state.pending.unshift({
+        id: Date.now(),
+        name: document.getElementById("reg-name").value.trim(),
+        handle: document.getElementById("reg-handle").value.trim(),
+        personalEmail: document.getElementById("reg-email").value.trim(),
+        phone: document.getElementById("reg-phone").value.trim(),
+        language: document.getElementById("reg-lang").value,
+        category: document.getElementById("reg-category").value.trim(),
+        followers: document.getElementById("reg-followers").value.trim(),
+        instagram: document.getElementById("reg-ig").value.trim(),
+        youtube: document.getElementById("reg-yt").value.trim(),
+        facebook: document.getElementById("reg-fb").value.trim(),
+        photoUrl: document.getElementById("reg-photo").value.trim()
+      });
+      saveState(); this.reset();
+      const msg = document.getElementById("reg-success");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 5000);
+    });
+
+    // Admin access
+    let clickCount = 0;
+    document.getElementById("secret-admin-trigger").addEventListener("click", () => {
+      clickCount++;
+      if (clickCount >= 3) { clickCount = 0; openAdminLogin(); }
+      setTimeout(() => clickCount = 0, 1500);
+    });
+    document.addEventListener("keydown", e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") openAdminLogin(); });
+    if (window.location.hash === "#admin") openAdminLogin();
+
+    function openAdminLogin() { document.getElementById("admin-login-modal").classList.remove("hidden"); }
+    function closeAdminLogin() { document.getElementById("admin-login-modal").classList.add("hidden"); }
+    function verifyAdminLogin() {
+      if (document.getElementById("admin-pass-input").value === "admin123") {
+        document.getElementById("admin-login-err").classList.add("hidden");
+        closeAdminLogin();
+        document.getElementById("admin-panel").classList.remove("hidden");
+        renderAdmin();
+      } else {
+        document.getElementById("admin-login-err").classList.remove("hidden");
+      }
+    }
+    function closeAdminPanel() { document.getElementById("admin-panel").classList.add("hidden"); }
+
+    function saveLogoUrl() { state.logoUrl = document.getElementById("admin-logo-url").value.trim(); saveState(); applyLogo(); alert("Logo saved!"); }
+    function saveContactAndSocials() {
+      state.contact = {
+        address: document.getElementById("admin-address").value.trim(),
+        phone: document.getElementById("admin-phone").value.trim(),
+        email: document.getElementById("admin-email").value.trim(),
+        instagram: document.getElementById("admin-ig").value.trim(),
+        youtube: document.getElementById("admin-yt").value.trim(),
+        linkedin: document.getElementById("admin-li").value.trim(),
+        whatsapp: document.getElementById("admin-wa").value.trim()
+      };
+      saveState(); renderContact(); alert("Contact & Socials saved!");
+    }
+
+    function editCreatorLinks(id) {
+      const c = state.creators.find(x => x.id === id);
+      if (!c) return;
+      const ig = prompt("Instagram URL:", c.instagram || "");
+      if (ig === null) return;
+      const yt = prompt("YouTube URL:", c.youtube || "");
+      if (yt === null) return;
+      const fb = prompt("Facebook URL:", c.facebook || "");
+      if (fb === null) return;
+      c.instagram = ig.trim(); c.youtube = yt.trim(); c.facebook = fb.trim();
+      saveState(); renderCreators(); renderAdmin();
+    }
+
+    function renderAdmin() {
+      document.getElementById("admin-address").value = state.contact.address;
+      document.getElementById("admin-phone").value = state.contact.phone;
+      document.getElementById("admin-email").value = state.contact.email;
+      document.getElementById("admin-ig").value = state.contact.instagram;
+      document.getElementById("admin-yt").value = state.contact.youtube;
+      document.getElementById("admin-li").value = state.contact.linkedin;
+      document.getElementById("admin-wa").value = state.contact.whatsapp;
+
+      document.getElementById("admin-team-list").innerHTML = state.team.map(m => `
+        <div class="flex items-center justify-between p-2.5 rounded-lg bg-white border text-xs">
+          <span><b>${m.name}</b> — ${m.role}</span>
+          <button onclick="deleteTeamMember(${m.id})" class="text-red-600 font-bold">Remove</button>
+        </div>
+      `).join("");
+
+      document.getElementById("pending-count").textContent = state.pending.length;
+      document.getElementById("pending-list").innerHTML = state.pending.length ? state.pending.map(p => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-orange-50 border border-orange-100 text-xs">
+          <div>
+            <div class="font-bold text-slate-900">${p.name} (${p.handle}) — ${p.language}</div>
+            <div class="text-slate-600">${p.category} • ${p.followers} • ${p.personalEmail} • ${p.phone}</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="approvePending(${p.id})" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Approve</button>
+            <button onclick="deletePending(${p.id})" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 font-bold">Delete</button>
+          </div>
+        </div>
+      `).join("") : `<p class="text-xs text-slate-500">No pending registrations.</p>`;
+
+      document.getElementById("admin-creators-list").innerHTML = state.creators.map(c => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-white border text-xs">
+          <span><b>${c.name}</b> (${c.language}) — ${c.email}</span>
+          <div class="flex gap-3">
+            <button onclick="editCreatorLinks(${c.id})" class="text-purple-700 font-bold">Edit Links</button>
+            <button onclick="deleteCreator(${c.id})" class="text-red-600 font-bold">Remove</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("admin-brands-list").innerHTML = state.brands.map(b => `
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border text-xs font-semibold">
+          ${b.name} <button onclick="deleteBrand(${b.id})" class="text-red-500 font-bold">×</button>
+        </span>
+      `).join("");
+    }
+
+    function addTeamMember() {
+      const name = document.getElementById("new-t-name").value.trim();
+      if (!name) return;
+      state.team.push({
+        id: Date.now(), name,
+        role: document.getElementById("new-t-role").value,
+        contact: document.getElementById("new-t-contact").value.trim(),
+        bio: document.getElementById("new-t-bio").value.trim() || "InflowRich Operations Team",
+        photoUrl: document.getElementById("new-t-img").value.trim()
+      });
+      saveState(); renderTeam(); renderAdmin();
+    }
+    function deleteTeamMember(id) { state.team = state.team.filter(m => m.id !== id); saveState(); renderTeam(); renderAdmin(); }
+
+    function approvePending(id) {
+      const p = state.pending.find(x => x.id === id);
+      if (!p) return;
+      const slug = p.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+      state.creators.unshift({
+        id: Date.now(), name: p.name, handle: p.handle,
+        language: p.language === "Both" ? "Telugu" : p.language,
+        category: p.category, followers: p.followers,
+        email: `${slug}@inflowrich.in`,
+        instagram: p.instagram || "", youtube: p.youtube || "", facebook: p.facebook || "",
+        photoUrl: p.photoUrl || ""
+      });
+      state.pending = state.pending.filter(x => x.id !== id);
+      saveState(); renderCreators(); renderAdmin();
+    }
+    function deletePending(id) { state.pending = state.pending.filter(x => x.id !== id); saveState(); renderAdmin(); }
+
+    function addCreator() {
+      const name = document.getElementById("new-c-name").value.trim();
+      if (!name) return;
+      state.creators.unshift({
+        id: Date.now(), name,
+        handle: document.getElementById("new-c-handle").value.trim() || "@creator",
+        language: document.getElementById("new-c-lang").value,
+        category: document.getElementById("new-c-cat").value.trim() || "Creator",
+        followers: document.getElementById("new-c-fol").value.trim() || "100K+",
+        email: document.getElementById("new-c-mail").value.trim() || "team@inflowrich.in",
+        instagram: document.getElementById("new-c-ig").value.trim(),
+        youtube: document.getElementById("new-c-yt").value.trim(),
+        facebook: document.getElementById("new-c-fb").value.trim(),
+        photoUrl: document.getElementById("new-c-img").value.trim()
+      });
+      saveState(); renderCreators(); renderAdmin();
+    }
+    function deleteCreator(id) { state.creators = state.creators.filter(c => c.id !== id); saveState(); renderCreators(); renderAdmin(); }
+    function addBrand() {
+      const name = document.getElementById("new-b-name").value.trim();
+      if (!name) return;
+      state.brands.push({ id: Date.now(), name, logoUrl: document.getElementById("new-b-logo").value.trim() });
+      saveState(); renderBrands(); renderAdmin();
+    }
+    function deleteBrand(id) { state.brands = state.brands.filter(b => b.id !== id); saveState(); renderBrands(); renderAdmin(); }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    applyLogo(); renderContact(); renderTeam(); renderBrands(); renderCreators();
+  </script>
+</body>
+</html>
