@@ -55,9 +55,9 @@
   <div class="bg-purple-950 text-white text-[11px] sm:text-xs py-2 px-4 text-center font-medium">
     <span>Pan-India Creator Agency for Telugu & Kannada Talent</span>
     <span class="mx-2 text-orange-400">•</span>
-    <a href="mailto:team@inflowrich.in" class="text-orange-300 hover:underline font-semibold">team@inflowrich.in</a>
+    <a id="top-email-link" href="mailto:team@inflowrich.in" class="text-orange-300 hover:underline font-semibold">team@inflowrich.in</a>
     <span class="hidden sm:inline mx-2 text-purple-400">|</span>
-    <a href="tel:+919705630282" class="hidden sm:inline text-purple-100 hover:underline">+91 9705630282</a>
+    <a id="top-phone-link" href="tel:+919705630282" class="hidden sm:inline text-purple-100 hover:underline">+91 9705630282</a>
   </div>
 
   <!-- Navbar -->
@@ -223,7 +223,7 @@
           <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-extrabold uppercase tracking-wider mb-3">Creator Onboarding</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Collaborate With InflowRich</h2>
           <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-xl mx-auto">
-            Register once. Add your Instagram, YouTube, and Facebook page links so brands can verify your reach directly.
+            Register once. Your details and page links are securely stored in our creator database for upcoming brand campaigns.
           </p>
         </div>
 
@@ -277,12 +277,13 @@
 
           <input type="url" id="reg-photo" placeholder="Profile Photo URL (Optional, https://...)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white" />
 
-          <button type="submit" class="btn-orange w-full text-white font-bold py-4 rounded-2xl text-sm sm:text-base shadow-lg">
+          <button type="submit" id="reg-submit-btn" class="btn-orange w-full text-white font-bold py-4 rounded-2xl text-sm sm:text-base shadow-lg">
             Submit Creator Application →
           </button>
           <p id="reg-success" class="hidden text-center text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-3 px-4">
-            ✅ Application submitted! Our team will review and activate your profile.
+            ✅ Application saved securely! Our team will contact you shortly.
           </p>
+          <p id="reg-error" class="hidden text-center text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl py-3 px-4"></p>
         </form>
       </div>
     </div>
@@ -350,7 +351,7 @@
           <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Office & Desk</h4>
           <p id="footer-address" class="text-xs text-slate-400 leading-relaxed"></p>
           <p class="text-xs text-slate-300 mt-3">Tel: <span id="footer-phone"></span></p>
-          <p class="text-xs text-orange-400 mt-1">Mail: team@inflowrich.in</p>
+          <p class="text-xs text-orange-400 mt-1">Mail: <span id="footer-email">team@inflowrich.in</span></p>
         </div>
       </div>
 
@@ -358,38 +359,42 @@
         <p class="select-none">
           <span id="secret-admin-trigger" class="cursor-default">©</span> 2026 InflowRich • All rights reserved.
         </p>
-        <p>Telugu & Kannada Creator Network • Powered by Vercel & Cloudflare</p>
+        <p>Telugu & Kannada Creator Network • Powered by Vercel & Firebase</p>
       </div>
     </div>
   </footer>
 
-  <!-- Admin Login Modal -->
+  <!-- Firebase Admin Login Modal -->
   <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl p-7 w-full max-w-sm shadow-2xl">
-      <h3 class="text-xl font-extrabold text-purple-950">Admin Access</h3>
-      <p class="text-xs text-slate-500 mt-1 mb-5">Enter your passcode to open InflowRich Admin.</p>
-      <input type="password" id="admin-pass-input" placeholder="Passcode" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm mb-4" />
+      <h3 class="text-xl font-extrabold text-purple-950">Admin Login</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-5">Sign in with your Firebase Admin email & password.</p>
+      <input type="email" id="admin-email-input" value="inflowrich@gmail.com" placeholder="Admin Email" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm mb-3" />
+      <input type="password" id="admin-pass-input" placeholder="Password" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm mb-4" />
       <div class="flex gap-3">
         <button onclick="closeAdminLogin()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Cancel</button>
-        <button onclick="verifyAdminLogin()" class="flex-1 py-2.5 rounded-xl btn-primary text-white font-bold text-sm">Login</button>
+        <button onclick="verifyAdminLogin()" id="admin-login-btn" class="flex-1 py-2.5 rounded-xl btn-primary text-white font-bold text-sm">Login</button>
       </div>
-      <p id="admin-login-err" class="hidden text-xs text-red-600 font-semibold mt-3 text-center">Invalid passcode.</p>
+      <p id="admin-login-err" class="hidden text-xs text-red-600 font-semibold mt-3 text-center"></p>
     </div>
   </div>
 
   <!-- Admin Panel -->
   <div id="admin-panel" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
     <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-6">
-      <div class="bg-purple-950 text-white px-6 py-4 flex items-center justify-between">
+      <div class="bg-purple-950 text-white px-6 py-4 flex items-center justify-between gap-4">
         <div>
           <h3 class="text-lg font-extrabold">InflowRich Admin Control</h3>
-          <p id="sync-status" class="text-xs text-purple-300">Storage: localStorage (Firebase ready)</p>
+          <p id="sync-status" class="text-xs text-emerald-300">● Live Sync: Firebase Realtime Database</p>
         </div>
-        <button onclick="closeAdminPanel()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Close ✕</button>
+        <div class="flex items-center gap-2">
+          <button onclick="adminLogout()" class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-bold">Logout</button>
+          <button onclick="closeAdminPanel()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Close ✕</button>
+        </div>
       </div>
 
       <div class="p-6 space-y-8">
-        <!-- Logo URL -->
+        <!-- 1. Logo URL -->
         <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100">
           <h4 class="font-bold text-sm text-purple-950 mb-2">1. Website Logo URL</h4>
           <div class="flex flex-col sm:flex-row gap-3">
@@ -398,7 +403,7 @@
           </div>
         </div>
 
-        <!-- Address & Socials -->
+        <!-- 2. Address & Socials -->
         <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-100">
           <h4 class="font-bold text-sm text-slate-900 mb-3">2. Address, Phone & Social Links</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -413,7 +418,7 @@
           <button onclick="saveContactAndSocials()" class="btn-orange text-white font-bold text-xs px-5 py-2.5 rounded-xl">Save Contact & Socials</button>
         </div>
 
-        <!-- Team -->
+        <!-- 3. Team -->
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
           <h4 class="font-bold text-sm text-slate-900 mb-3">3. Team (Founder / Admin / Members)</h4>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -432,13 +437,13 @@
           <div id="admin-team-list" class="mt-4 space-y-2"></div>
         </div>
 
-        <!-- Pending Registrations -->
+        <!-- 4. Pending Registrations (Protected in Firebase) -->
         <div>
-          <h4 class="font-bold text-sm text-slate-900 mb-3">4. Pending Creator Registrations (<span id="pending-count">0</span>)</h4>
+          <h4 class="font-bold text-sm text-slate-900 mb-3">4. Influencer Registrations Database (<span id="pending-count">0</span>)</h4>
           <div id="pending-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- Creators + IG/YT/FB Links -->
+        <!-- 5. Creators + IG/YT/FB Links -->
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
           <h4 class="font-bold text-sm text-slate-900 mb-3">5. Featured Creators (With IG / YT / FB Links)</h4>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -460,7 +465,7 @@
           <div id="admin-creators-list" class="mt-4 space-y-2"></div>
         </div>
 
-        <!-- Brands -->
+        <!-- 6. Brands -->
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
           <h4 class="font-bold text-sm text-slate-900 mb-3">6. Partner Brands</h4>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -474,18 +479,27 @@
     </div>
   </div>
 
-  <!-- Optional Firebase Firestore Hook (Paste your Firebase config to enable cloud backup) -->
+  <!-- Firebase Realtime Database + Authentication Module -->
   <script type="module">
-    // Uncomment & paste your Firebase config after creating a Web App in Firebase Console:
-    // import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    // import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    // const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };
-    // const app = initializeApp(firebaseConfig);
-    // const db = getFirestore(app);
-    // window.IR_CLOUD_SYNC = async (payload) => { await setDoc(doc(db, "inflowrich", "state"), payload, { merge: true }); };
-  </script>
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, set, push, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCPngNrSIHk_eOSLSfHJoWrfVMBzfag-Po",
+      authDomain: "inflowrich-web.firebaseapp.com",
+      databaseURL: "https://inflowrich-web-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "inflowrich-web",
+      storageBucket: "inflowrich-web.firebasestorage.app",
+      messagingSenderId: "707079767903",
+      appId: "1:707079767903:web:dab694eea234e5660618ea",
+      measurementId: "G-G5GR6R728N"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
     const DEFAULT_CONTACT = {
       address: "Ground Floor, 10-96, Old Peta, Pattikonda, Kurnool District, Andhra Pradesh – 518380",
       phone: "9705630282",
@@ -518,33 +532,59 @@
     ];
 
     let state = {
-      logoUrl: localStorage.getItem("ir_logo_url") || "",
-      contact: JSON.parse(localStorage.getItem("ir_contact")) || DEFAULT_CONTACT,
-      team: JSON.parse(localStorage.getItem("ir_team")) || DEFAULT_TEAM,
-      creators: JSON.parse(localStorage.getItem("ir_creators")) || DEFAULT_CREATORS,
-      brands: JSON.parse(localStorage.getItem("ir_brands")) || DEFAULT_BRANDS,
-      pending: JSON.parse(localStorage.getItem("ir_pending")) || [],
-      filter: "All"
+      logoUrl: "",
+      contact: DEFAULT_CONTACT,
+      team: DEFAULT_TEAM,
+      creators: DEFAULT_CREATORS,
+      brands: DEFAULT_BRANDS,
+      pending: [],
+      filter: "All",
+      isAdmin: false
     };
 
-    function saveState() {
-      localStorage.setItem("ir_logo_url", state.logoUrl);
-      localStorage.setItem("ir_contact", JSON.stringify(state.contact));
-      localStorage.setItem("ir_team", JSON.stringify(state.team));
-      localStorage.setItem("ir_creators", JSON.stringify(state.creators));
-      localStorage.setItem("ir_brands", JSON.stringify(state.brands));
-      localStorage.setItem("ir_pending", JSON.stringify(state.pending));
-      if (typeof window.IR_CLOUD_SYNC === "function") {
-        window.IR_CLOUD_SYNC({
-          logoUrl: state.logoUrl,
-          contact: state.contact,
-          team: state.team,
-          creators: state.creators,
-          brands: state.brands,
-          pending: state.pending
-        }).catch(() => {});
+    // Real-time listener for PUBLIC website content
+    onValue(ref(db, "inflowrich/public"), (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        state.logoUrl = data.logoUrl || "";
+        state.contact = data.contact || DEFAULT_CONTACT;
+        state.team = data.team ? Object.values(data.team) : DEFAULT_TEAM;
+        state.creators = data.creators ? Object.values(data.creators) : DEFAULT_CREATORS;
+        state.brands = data.brands ? Object.values(data.brands) : DEFAULT_BRANDS;
       }
+      applyLogo();
+      renderContact();
+      renderTeam();
+      renderBrands();
+      renderCreators();
+      if (state.isAdmin) renderAdmin();
+    });
+
+    async function savePublicState() {
+      await set(ref(db, "inflowrich/public"), {
+        logoUrl: state.logoUrl,
+        contact: state.contact,
+        team: state.team,
+        creators: state.creators,
+        brands: state.brands
+      });
     }
+
+    let unsubRegs = null;
+    onAuthStateChanged(auth, (user) => {
+      state.isAdmin = !!user;
+      if (user) {
+        // Real-time listener for protected creator registrations
+        unsubRegs = onValue(ref(db, "inflowrich/registrations"), (snapshot) => {
+          const raw = snapshot.val() || {};
+          state.pending = Object.entries(raw).map(([fbKey, val]) => ({ fbKey, ...val })).reverse();
+          renderAdmin();
+        });
+      } else {
+        if (unsubRegs) { unsubRegs(); unsubRegs = null; }
+        state.pending = [];
+      }
+    });
 
     function applyLogo() {
       const img = document.getElementById("header-logo-img");
@@ -563,8 +603,13 @@
       document.getElementById("footer-address").textContent = c.address;
       document.getElementById("display-phone").textContent = c.phone;
       document.getElementById("footer-phone").textContent = c.phone;
+      document.getElementById("top-phone-link").textContent = "+91 " + c.phone;
+      document.getElementById("top-phone-link").href = `tel:+91${c.phone.replace(/\D/g, "")}`;
       document.getElementById("display-phone-link").href = `tel:+91${c.phone.replace(/\D/g, "")}`;
       document.getElementById("display-email").textContent = c.email;
+      document.getElementById("footer-email").textContent = c.email;
+      document.getElementById("top-email-link").textContent = c.email;
+      document.getElementById("top-email-link").href = `mailto:${c.email}`;
       document.getElementById("display-email-link").href = `mailto:${c.email}`;
 
       const links = [
@@ -657,7 +702,43 @@
       }).join("") : `<div class="col-span-full text-center py-12 text-slate-500">No creators in this category yet.</div>`;
     }
 
-    function filterCreators(lang) {
+    // Creator Registration → Direct push to Firebase Realtime Database
+    document.getElementById("creator-reg-form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("reg-submit-btn");
+      const errEl = document.getElementById("reg-error");
+      const okEl = document.getElementById("reg-success");
+      btn.disabled = true; btn.textContent = "Submitting...";
+      errEl.classList.add("hidden"); okEl.classList.add("hidden");
+
+      try {
+        await push(ref(db, "inflowrich/registrations"), {
+          name: document.getElementById("reg-name").value.trim(),
+          handle: document.getElementById("reg-handle").value.trim(),
+          personalEmail: document.getElementById("reg-email").value.trim(),
+          phone: document.getElementById("reg-phone").value.trim(),
+          language: document.getElementById("reg-lang").value,
+          category: document.getElementById("reg-category").value.trim(),
+          followers: document.getElementById("reg-followers").value.trim(),
+          instagram: document.getElementById("reg-ig").value.trim(),
+          youtube: document.getElementById("reg-yt").value.trim(),
+          facebook: document.getElementById("reg-fb").value.trim(),
+          photoUrl: document.getElementById("reg-photo").value.trim(),
+          submittedAt: new Date().toISOString()
+        });
+        this.reset();
+        okEl.classList.remove("hidden");
+        setTimeout(() => okEl.classList.add("hidden"), 6000);
+      } catch (err) {
+        errEl.textContent = "Error submitting: " + err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false; btn.textContent = "Submit Creator Application →";
+      }
+    });
+
+    // Global handlers for inline onclick
+    window.filterCreators = (lang) => {
       state.filter = lang;
       document.querySelectorAll(".filter-btn").forEach(btn => {
         btn.className = btn.dataset.filter === lang
@@ -665,56 +746,64 @@
           : "filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-purple-900 transition";
       });
       renderCreators();
-    }
+    };
 
-    document.getElementById("creator-reg-form").addEventListener("submit", function(e) {
-      e.preventDefault();
-      state.pending.unshift({
-        id: Date.now(),
-        name: document.getElementById("reg-name").value.trim(),
-        handle: document.getElementById("reg-handle").value.trim(),
-        personalEmail: document.getElementById("reg-email").value.trim(),
-        phone: document.getElementById("reg-phone").value.trim(),
-        language: document.getElementById("reg-lang").value,
-        category: document.getElementById("reg-category").value.trim(),
-        followers: document.getElementById("reg-followers").value.trim(),
-        instagram: document.getElementById("reg-ig").value.trim(),
-        youtube: document.getElementById("reg-yt").value.trim(),
-        facebook: document.getElementById("reg-fb").value.trim(),
-        photoUrl: document.getElementById("reg-photo").value.trim()
-      });
-      saveState(); this.reset();
-      const msg = document.getElementById("reg-success");
-      msg.classList.remove("hidden");
-      setTimeout(() => msg.classList.add("hidden"), 5000);
-    });
-
-    // Admin access
+    // Hidden Admin Access
     let clickCount = 0;
     document.getElementById("secret-admin-trigger").addEventListener("click", () => {
       clickCount++;
-      if (clickCount >= 3) { clickCount = 0; openAdminLogin(); }
+      if (clickCount >= 3) { clickCount = 0; openAdminEntry(); }
       setTimeout(() => clickCount = 0, 1500);
     });
-    document.addEventListener("keydown", e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") openAdminLogin(); });
-    if (window.location.hash === "#admin") openAdminLogin();
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") openAdminEntry();
+    });
+    if (window.location.hash === "#admin") openAdminEntry();
 
-    function openAdminLogin() { document.getElementById("admin-login-modal").classList.remove("hidden"); }
-    function closeAdminLogin() { document.getElementById("admin-login-modal").classList.add("hidden"); }
-    function verifyAdminLogin() {
-      if (document.getElementById("admin-pass-input").value === "admin123") {
-        document.getElementById("admin-login-err").classList.add("hidden");
-        closeAdminLogin();
+    function openAdminEntry() {
+      if (auth.currentUser) {
         document.getElementById("admin-panel").classList.remove("hidden");
         renderAdmin();
       } else {
-        document.getElementById("admin-login-err").classList.remove("hidden");
+        document.getElementById("admin-login-modal").classList.remove("hidden");
       }
     }
-    function closeAdminPanel() { document.getElementById("admin-panel").classList.add("hidden"); }
 
-    function saveLogoUrl() { state.logoUrl = document.getElementById("admin-logo-url").value.trim(); saveState(); applyLogo(); alert("Logo saved!"); }
-    function saveContactAndSocials() {
+    window.closeAdminLogin = () => document.getElementById("admin-login-modal").classList.add("hidden");
+    window.closeAdminPanel = () => document.getElementById("admin-panel").classList.add("hidden");
+
+    window.verifyAdminLogin = async () => {
+      const email = document.getElementById("admin-email-input").value.trim();
+      const pass = document.getElementById("admin-pass-input").value;
+      const errEl = document.getElementById("admin-login-err");
+      const btn = document.getElementById("admin-login-btn");
+      btn.disabled = true; btn.textContent = "Checking...";
+      errEl.classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        window.closeAdminLogin();
+        document.getElementById("admin-panel").classList.remove("hidden");
+        renderAdmin();
+      } catch (err) {
+        errEl.textContent = "Invalid email or password.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false; btn.textContent = "Login";
+      }
+    };
+
+    window.adminLogout = async () => {
+      await signOut(auth);
+      window.closeAdminPanel();
+    };
+
+    window.saveLogoUrl = async () => {
+      state.logoUrl = document.getElementById("admin-logo-url").value.trim();
+      await savePublicState();
+      alert("Logo updated in real-time!");
+    };
+
+    window.saveContactAndSocials = async () => {
       state.contact = {
         address: document.getElementById("admin-address").value.trim(),
         phone: document.getElementById("admin-phone").value.trim(),
@@ -724,10 +813,11 @@
         linkedin: document.getElementById("admin-li").value.trim(),
         whatsapp: document.getElementById("admin-wa").value.trim()
       };
-      saveState(); renderContact(); alert("Contact & Socials saved!");
-    }
+      await savePublicState();
+      alert("Contact & Socials updated in real-time!");
+    };
 
-    function editCreatorLinks(id) {
+    window.editCreatorLinks = async (id) => {
       const c = state.creators.find(x => x.id === id);
       if (!c) return;
       const ig = prompt("Instagram URL:", c.instagram || "");
@@ -737,8 +827,8 @@
       const fb = prompt("Facebook URL:", c.facebook || "");
       if (fb === null) return;
       c.instagram = ig.trim(); c.youtube = yt.trim(); c.facebook = fb.trim();
-      saveState(); renderCreators(); renderAdmin();
-    }
+      await savePublicState();
+    };
 
     function renderAdmin() {
       document.getElementById("admin-address").value = state.contact.address;
@@ -761,14 +851,14 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-orange-50 border border-orange-100 text-xs">
           <div>
             <div class="font-bold text-slate-900">${p.name} (${p.handle}) — ${p.language}</div>
-            <div class="text-slate-600">${p.category} • ${p.followers} • ${p.personalEmail} • ${p.phone}</div>
+            <div class="text-slate-600">${p.category} • ${p.followers} • ${p.personalEmail} • <b>${p.phone}</b></div>
           </div>
           <div class="flex gap-2">
-            <button onclick="approvePending(${p.id})" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Approve</button>
-            <button onclick="deletePending(${p.id})" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 font-bold">Delete</button>
+            <button onclick="approvePending('${p.fbKey}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Approve</button>
+            <button onclick="deletePending('${p.fbKey}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 font-bold">Delete</button>
           </div>
         </div>
-      `).join("") : `<p class="text-xs text-slate-500">No pending registrations.</p>`;
+      `).join("") : `<p class="text-xs text-slate-500">No creator registrations in database yet.</p>`;
 
       document.getElementById("admin-creators-list").innerHTML = state.creators.map(c => `
         <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-white border text-xs">
@@ -787,7 +877,7 @@
       `).join("");
     }
 
-    function addTeamMember() {
+    window.addTeamMember = async () => {
       const name = document.getElementById("new-t-name").value.trim();
       if (!name) return;
       state.team.push({
@@ -797,12 +887,16 @@
         bio: document.getElementById("new-t-bio").value.trim() || "InflowRich Operations Team",
         photoUrl: document.getElementById("new-t-img").value.trim()
       });
-      saveState(); renderTeam(); renderAdmin();
-    }
-    function deleteTeamMember(id) { state.team = state.team.filter(m => m.id !== id); saveState(); renderTeam(); renderAdmin(); }
+      await savePublicState();
+      ["new-t-name", "new-t-contact", "new-t-bio", "new-t-img"].forEach(id => document.getElementById(id).value = "");
+    };
+    window.deleteTeamMember = async (id) => {
+      state.team = state.team.filter(m => m.id !== id);
+      await savePublicState();
+    };
 
-    function approvePending(id) {
-      const p = state.pending.find(x => x.id === id);
+    window.approvePending = async (fbKey) => {
+      const p = state.pending.find(x => x.fbKey === fbKey);
       if (!p) return;
       const slug = p.name.toLowerCase().replace(/[^a-z0-9]/g, "");
       state.creators.unshift({
@@ -813,12 +907,14 @@
         instagram: p.instagram || "", youtube: p.youtube || "", facebook: p.facebook || "",
         photoUrl: p.photoUrl || ""
       });
-      state.pending = state.pending.filter(x => x.id !== id);
-      saveState(); renderCreators(); renderAdmin();
-    }
-    function deletePending(id) { state.pending = state.pending.filter(x => x.id !== id); saveState(); renderAdmin(); }
+      await savePublicState();
+      await remove(ref(db, `inflowrich/registrations/${fbKey}`));
+    };
+    window.deletePending = async (fbKey) => {
+      await remove(ref(db, `inflowrich/registrations/${fbKey}`));
+    };
 
-    function addCreator() {
+    window.addCreator = async () => {
       const name = document.getElementById("new-c-name").value.trim();
       if (!name) return;
       state.creators.unshift({
@@ -833,22 +929,32 @@
         facebook: document.getElementById("new-c-fb").value.trim(),
         photoUrl: document.getElementById("new-c-img").value.trim()
       });
-      saveState(); renderCreators(); renderAdmin();
-    }
-    function deleteCreator(id) { state.creators = state.creators.filter(c => c.id !== id); saveState(); renderCreators(); renderAdmin(); }
-    function addBrand() {
+      await savePublicState();
+      ["new-c-name","new-c-handle","new-c-cat","new-c-fol","new-c-mail","new-c-ig","new-c-yt","new-c-fb","new-c-img"].forEach(id => document.getElementById(id).value = "");
+    };
+    window.deleteCreator = async (id) => {
+      state.creators = state.creators.filter(c => c.id !== id);
+      await savePublicState();
+    };
+    window.addBrand = async () => {
       const name = document.getElementById("new-b-name").value.trim();
       if (!name) return;
       state.brands.push({ id: Date.now(), name, logoUrl: document.getElementById("new-b-logo").value.trim() });
-      saveState(); renderBrands(); renderAdmin();
-    }
-    function deleteBrand(id) { state.brands = state.brands.filter(b => b.id !== id); saveState(); renderBrands(); renderAdmin(); }
+      await savePublicState();
+      document.getElementById("new-b-name").value = "";
+      document.getElementById("new-b-logo").value = "";
+    };
+    window.deleteBrand = async (id) => {
+      state.brands = state.brands.filter(b => b.id !== id);
+      await savePublicState();
+    };
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
     }, { threshold: 0.1 });
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
+    // Initial fallback render while Firebase loads
     applyLogo(); renderContact(); renderTeam(); renderBrands(); renderCreators();
   </script>
 </body>
